@@ -1,0 +1,14 @@
+# Control de la prueba: con los minutos agotados, este trabajo en GitHub no debería empezar.
+# Va en otra corrida para que su bloqueo no afecte al trabajo del runner propio.
+name: Control en runner de GitHub
+on:
+  push:
+    branches: [prueba-runner-propio]
+permissions:
+  contents: read
+jobs:
+  github:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Runner de GitHub atendió el trabajo $GITHUB_RUN_ID"
